@@ -43,8 +43,15 @@ export async function POST(request: Request) {
 
     return Response.json({ success: true, questions: interview.questions}, { status: 200 });
   } catch (error) {
-    console.error("Error:", error);
-    return Response.json({ success: false, error: error }, { status: 500 });
+    console.error("Gemini API Error:", error);
+    return Response.json({ 
+      success: false, 
+      error: {
+        message: error?.message || 'Unknown error',
+        stack: error?.stack || null,
+        raw: JSON.stringify(error, Object.getOwnPropertyNames(error)),
+      },
+    }, { status: 500 });
   }
 }
 
