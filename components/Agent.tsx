@@ -121,7 +121,7 @@ const Agent = ({
 
     if (type === "generate") {
       await vapi.start( {
-        workflow = process.env.NEXT_PUBLIC_WORKFLOW_ID!,
+        workflow: process.env.NEXT_PUBLIC_WORKFLOW_ID!,
         variableValues: {
           username: userName,
           userid: userId,
