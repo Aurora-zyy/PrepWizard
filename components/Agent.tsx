@@ -117,11 +117,12 @@ const Agent = ({
   const handleCall = async () => {
     setCallStatus(CallStatus.CONNECTING);
 
-    console.log("Workflow ID = ", process.env.NEXT_PUBLIC_VAPI_PUBLIC_API);
+    console.log("Vapi key = ", process.env.NEXT_PUBLIC_VAPI_PUBLIC_API);
+    console.log("workflow id = ", process.env.NEXT_PUBLIC_WORKFLOW_ID);
 
     if (type === "generate") {
-      await vapi.start( {
-        workflow: process.env.NEXT_PUBLIC_WORKFLOW_ID!,
+      await vapi.start( process.env.NEXT_PUBLIC_VAPI_WORKFLOW_ID!,{
+        workflow: process.env.NEXT_PUBLIC_WORKFLOW_ID,
         variableValues: {
           username: userName,
           userid: userId,
