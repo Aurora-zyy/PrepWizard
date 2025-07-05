@@ -114,6 +114,11 @@ const Agent = ({
     }
   }, [messages, callStatus, feedbackId, interviewId, router, type, userId]);
 
+
+// vapi.start(
+//   'your-assistant-id',
+//   assistantOverrides,
+// );
   const handleCall = async () => {
     setCallStatus(CallStatus.CONNECTING);
 
@@ -122,15 +127,19 @@ const Agent = ({
 
     if (type === "generate") {
       console.log("type is generate")
-      await vapi.start({
-        workflowId: process.env.NEXT_PUBLIC_VAPI_WORKFLOW_ID!,
-        assistantOverrides: {
-        variableValues: {
-          username: userName,
-          userid: userId,
+      
+      const assistantOverrides = {
+          variableValues: {
+            username: userName,
+            userid: userId,
         },
-      },
-      });
+       };
+      
+      await vapi.start({
+        // workflowId: process.env.NEXT_PUBLIC_VAPI_WORKFLOW_ID!,
+        workflowId:process.env.NEXT_PUBLIC_VAPI_WORKFLOW_ID!,
+        assistantOverrides,
+        );
     } else {
       console.log("type is not generate")
       let formattedQuestions = "";
