@@ -139,7 +139,7 @@ const Agent = ({
         // workflowId: process.env.NEXT_PUBLIC_VAPI_WORKFLOW_ID!,
         workflowId:process.env.NEXT_PUBLIC_VAPI_WORKFLOW_ID!,
         assistantOverrides,
-        );
+      });
     } else {
       console.log("type is not generate")
       let formattedQuestions = "";
