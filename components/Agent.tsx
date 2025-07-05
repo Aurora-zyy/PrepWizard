@@ -134,12 +134,17 @@ const Agent = ({
             userid: userId,
         },
        };
+
+      const workflowId = process.env.NEXT_PUBLIC_WORKFLOW_ID;
       
-      await vapi.start({
-        // workflowId: process.env.NEXT_PUBLIC_VAPI_WORKFLOW_ID!,
-        workflowId:process.env.NEXT_PUBLIC_VAPI_WORKFLOW_ID!,
-        assistantOverrides,
-      });
+      await vapi.start(
+      //   {
+      //   // workflowId: process.env.NEXT_PUBLIC_VAPI_WORKFLOW_ID!,
+      //   workflowId:process.env.NEXT_PUBLIC_VAPI_WORKFLOW_ID!,
+      //   assistantOverrides,
+      // }
+        workflowId
+      );
     } else {
       console.log("type is not generate")
       let formattedQuestions = "";
