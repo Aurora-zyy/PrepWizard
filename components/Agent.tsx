@@ -124,7 +124,7 @@ const Agent = ({
       console.log("type is generate")
       await vapi.start({
         workflowId: process.env.NEXT_PUBLIC_VAPI_WORKFLOW_ID!,
-        variables: {
+        variableValues: {
           username: userName,
           userid: userId,
         },
@@ -139,7 +139,7 @@ const Agent = ({
       }
 
       await vapi.start(interviewer, {
-        variables: {
+        variableValues: {
           questions: formattedQuestions,
         },
       });
