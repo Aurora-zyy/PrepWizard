@@ -1,9 +1,14 @@
+import React from 'react' 
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import Image from 'next/image';
 import { dummyInterviews } from '@/constants';
 import InterviewCard from '@/components/InterviewCard';
-const page = () => {
+const Page = async () => {
+  const user = await getCurrentUser();
+  const userInterviews = await getInterviewsByUserId(user?.id!);
+
+  const hasPastInterviews = userInterviews?.length > 0;
   return (
     <>
       <section className='card-cta'>
@@ -33,12 +38,14 @@ const page = () => {
         <h2>Your Interviews</h2>
 
         <div className='interviews-section'>
-          {/* <p>
-            No interviews yet. Start an interview and see track records here.
-          </p> */}
-          {dummyInterviews.map((interview) => (
-            <InterviewCard {...interview} key={interview.id} />
-          ))}
+          {
+            hasPastInterviews ? (
+              userInterviews ?.map((interview) => (
+                <InterviewCard {... interview} key = {interview.id}/>
+                ))
+            ) : (
+                <p>You haven&apos;t taken any interviews yet</p>
+              )}
         </div>
       </section>
 
