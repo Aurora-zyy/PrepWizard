@@ -136,6 +136,7 @@ const Agent = ({
        };
 
       const workflowId = process.env.NEXT_PUBLIC_WORKFLOW_ID;
+      const assistantId = process.env.NEXT_PUBLIC_ASSISTANT_ID;
       
       await vapi.start(
       //   {
