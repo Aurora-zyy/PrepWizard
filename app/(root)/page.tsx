@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { dummyInterviews } from '@/constants';
 import InterviewCard from '@/components/InterviewCard';
-const Page = async () => {
+const page = async () => {
   const user = await getCurrentUser();
   const userInterviews = await getInterviewsByUserId(user?.id!);
 
