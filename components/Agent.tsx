@@ -114,11 +114,6 @@ const Agent = ({
     }
   }, [messages, callStatus, feedbackId, interviewId, router, type, userId]);
 
-
-// vapi.start(
-//   'your-assistant-id',
-//   assistantOverrides,
-// );
   const handleCall = async () => {
     setCallStatus(CallStatus.CONNECTING);
 
@@ -131,79 +126,62 @@ const Agent = ({
       console.log("userName value:", userName);
       
       const workflowOverrides = {
-          "variableValues": {
-            "username": userName,
-            "userid": userId,
+        variableValues: {
+          username: userName,
+          userid: userId,
         },
-       };
-
-      // console.log("assistantOverrides:", assistantOverrides);
+      };
 
       const workflowId = process.env.NEXT_PUBLIC_WORKFLOW_ID;
-      const assistantId = process.env.NEXT_PUBLIC_ASSISTANT_ID;
 
       // 拦截所有网络请求
       const originalFetch = window.fetch;
       window.fetch = function(...args) {
-      console.log('FETCH REQUEST:', args);
-      return originalFetch.apply(this, args);
+        console.log('FETCH REQUEST:', args);
+        return originalFetch.apply(this, args);
       };
       
-    //   await vapi.start(
-    //     null,null,null,workflowId,workflowOverrides);
-    //     console.log(workflowOverrides)
-    // } else {
-    //   console.log("type is not generate")
-    //   let formattedQuestions = "";
-    //   if (questions) {
-    //     formattedQuestions = questions
-    //       .map((question) => `- ${question}`)
-    //       .join("\n");
-    //   }
-      // 替换 vapi.start() 为直接的 REST API 调用
+      // REST API 调用创建 workflow call
+      const response = await fetch('https://api.vapi.ai/call/web', {
+        method: 'POST',
+        headers: {
+          'Authorization': 'Bearer 8e8fb609-d87d-460e-ac69-88a5e8aeb42d',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          workflowId: workflowId,
+          workflowOverrides: workflowOverrides
+        })
+      });
+      
+      const callData = await response.json();
+      console.log('Call created:', callData);
 
-   const response = await fetch('https://api.vapi.ai/call/web', {
-    method: 'POST',
-    headers: {
-      'Authorization': 'Bearer 8e8fb609-d87d-460e-ac69-88a5e8aeb42d',
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      workflowId: workflowId,
-      workflowOverrides: workflowOverrides
-    })
-  });
-  
-  const callData = await response.json();
-  console.log('Call created:', callData);
+      // 连接到创建的 call
+      if (callData.webCallUrl) {
+        // 如果有 webCallUrl，直接跳转
+        window.open(callData.webCallUrl, '_blank');
+      } else if (callData.id) {
+        // 使用 VAPI SDK 连接到 call
+        try {
+          await vapi.start(callData.id);
+          console.log('Connected to call via VAPI SDK');
+        } catch (error) {
+          console.log('VAPI SDK connection failed:', error);
+          console.log('Use webCallUrl:', callData.webCallUrl || 'Not provided');
+        }
+      }
+      
+    } else {
+      console.log("type is not generate");
+      let formattedQuestions = "";
+      if (questions) {
+        formattedQuestions = questions
+          .map((question) => `- ${question}`)
+          .join("\n");
+      }
 
-  
-} else {
-  console.log("type is not generate");
-  let formattedQuestions = "";
-  if (questions) {
-    formattedQuestions = questions
-      .map((question) => `- ${question}`)
-      .join("\n");
-  }
-
-  // 连接到创建的 call
-  if (callData.webCallUrl) {
-    // 方法1：如果有 webCallUrl，直接跳转
-    window.open(callData.webCallUrl, '_blank');
-  } else if (callData.id) {
-    // 方法2：使用 VAPI SDK 连接到 call
-    try {
-      await vapi.start(callData.id);
-      console.log('Connected to call via VAPI SDK');
-    } catch (error) {
-      console.log('VAPI SDK connection failed:', error);
-      // 方法3：手动处理 WebSocket 连接
-      console.log('Use webCallUrl:', callData.webCallUrl || 'Not provided');
-    }
-  }
-}
-
+      // 使用 assistant 进行常规面试
       await vapi.start(interviewer, {
         variableValues: {
           questions: formattedQuestions,
