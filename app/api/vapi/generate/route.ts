@@ -8,6 +8,7 @@ export async function POST(request: Request) {
   const { type, role, level, techstack, amount, userid } = await request.json();
 
   try {
+    console.log("Starting interview generation...",{ type, role, level, techstacks, amount, userid"});
     const { text: questions } = await generateText({
       model: google("gemini-2.0-flash-001"),
       prompt: `Prepare questions for a job interview.
@@ -27,6 +28,40 @@ export async function POST(request: Request) {
     `,
     });
 
+    console.log("Generated questions text:",questions);
+
+
+
+    // Add validation and better error handling for JSON parsing
+    let parsedQuestions;
+    try {
+      parsedQuestions = JSON.parse(questions);
+      console.log("Successfully parsed questions:", parsedQuestions);
+    } catch (parseError) {
+      console.error("Failed to parse questions as JSON:", parseError);
+      console.error("Raw questions text:", questions);
+      return Response.json({ 
+        success: false, 
+        error: {
+          message: "Failed to parse AI response as JSON",
+          rawResponse: questions,
+          parseError: parseError.message
+        }
+      }, { status: 500 });
+    }
+
+    // Validate that parsedQuestions is an array
+    if (!Array.isArray(parsedQuestions)) {
+      console.error("Parsed questions is not an array:", parsedQuestions);
+      return Response.json({ 
+        success: false, 
+        error: {
+          message: "AI response is not a valid array of questions",
+          parsedResponse: parsedQuestions
+        }
+      }, { status: 500 });
+    }
+    
     const interview = {
       role: role,
       type: type,
@@ -40,10 +75,11 @@ export async function POST(request: Request) {
     };
     //add ref and then return ref.id to see if the collection is successful. 
     const ref = await db.collection("interviews").add(interview);
+    console.log("Successfully saved interview withId:", ref.id);
 
     return Response.json({ success: true, interviewId: ref.id, questions: interview.questions}, { status: 200 });
   } catch (error) {
-    console.error("Gemini API Error:", error);
+    console.error("Interview Generation  Error:", error);
     return Response.json({ 
       success: false, 
       error: {
