@@ -13,9 +13,16 @@ import {
 
 const page = async () => {
   const user = await getCurrentUser();
-  const userInterviews = await getInterviewsByUserId(user?.id!);
+  //if just write two getInteriewsByUserId and getLatestInterviews，they will block each other. But actually they are not dependent on each other, can happen at the same type. 
+  //Promise.all array is the parallel data fetching. 
+  const [userInterviews, allInterview] = await Promise.all([
+    getInterviewsByUserId(user?.id!),
+    getLatestInterviews({ userId: user?.id! }),
+  ]); 
 
   const hasPastInterviews = userInterviews?.length > 0;
+  const hasUpcomingInterviews = allInterview?.length! > 0;
+  
   return (
     <>
       <section className='card-cta'>
@@ -59,11 +66,22 @@ const page = async () => {
       <section className='flex flex-col gap-6 mt-8'>
         <h2>Take an Interview</h2>
 
-        <div className='interviews-section'>
-          {/* <p>There are no interviews available</p> */}
-          {dummyInterviews.map((interview) => (
-            <InterviewCard {...interview} key={interview.id} />
-          ))}
+        <div className="interviews-section">
+          {hasUpcomingInterviews ? (
+            allInterview?.map((interview) => (
+              <InterviewCard
+                key={interview.id}
+                userId={user?.id}
+                interviewId={interview.id}
+                role={interview.role}
+                type={interview.type}
+                techstack={interview.techstack}
+                createdAt={interview.createdAt}
+              />
+            ))
+          ) : (
+            <p>There are no interviews available</p>
+          )}
         </div>
       </section>
     </>
