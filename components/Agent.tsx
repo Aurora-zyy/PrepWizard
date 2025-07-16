@@ -176,6 +176,15 @@ const Agent = ({
   
   const callData = await response.json();
   console.log('Call created:', callData);
+  
+} else {
+  console.log("type is not generate");
+  let formattedQuestions = "";
+  if (questions) {
+    formattedQuestions = questions
+      .map((question) => `- ${question}`)
+      .join("\n");
+  }
 
       await vapi.start(interviewer, {
         variableValues: {
