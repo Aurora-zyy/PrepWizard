@@ -143,12 +143,13 @@ const Agent = ({
       const assistantId = process.env.NEXT_PUBLIC_ASSISTANT_ID;
       
       await vapi.start(
-        null,null,null,workflowId,
-        {
+        {"workflowId": workflowId,
+        "workflowOverrides": {
           "variableValues": {
             "username": userName,
             "userid": userId,
-          },
+          }
+        }
         }
       );
     } else {
