@@ -8,7 +8,7 @@ export async function POST(request: Request) {
   const { type, role, level, techstack, amount, userid } = await request.json();
 
   try {
-    console.log("Starting interview generation...",{ type, role, level, techstacks, amount, userid"});
+    console.log("Starting interview generation...", { type, role, level, techstack, amount, userid});
     const { text: questions } = await generateText({
       model: google("gemini-2.0-flash-001"),
       prompt: `Prepare questions for a job interview.
@@ -67,12 +67,15 @@ export async function POST(request: Request) {
       type: type,
       level: level,
       techstack: techstack.split(","),
-      questions: JSON.parse(questions),
+      questions: parsedQuestions,
       userId: userid,
       finalized: true,
       coverImage: getRandomInterviewCover(),
       createdAt: new Date().toISOString(),
     };
+
+    console.log("Attempting to save interview to Firebase:", interview);
+    
     //add ref and then return ref.id to see if the collection is successful. 
     const ref = await db.collection("interviews").add(interview);
     console.log("Successfully saved interview withId:", ref.id);
