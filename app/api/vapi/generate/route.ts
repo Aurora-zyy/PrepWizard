@@ -38,10 +38,10 @@ export async function POST(request: Request) {
       coverImage: getRandomInterviewCover(),
       createdAt: new Date().toISOString(),
     };
+    //add ref and then return ref.id to see if the collection is successful. 
+    const ref = await db.collection("interviews").add(interview);
 
-    await db.collection("interviews").add(interview);
-
-    return Response.json({ success: true, questions: interview.questions}, { status: 200 });
+    return Response.json({ success: true, interviewId: ref.id, questions: interview.questions}, { status: 200 });
   } catch (error) {
     console.error("Gemini API Error:", error);
     return Response.json({ 
