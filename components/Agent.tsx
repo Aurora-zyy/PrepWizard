@@ -144,7 +144,7 @@ const Agent = ({
       
       await vapi.start(
         null,null,null,workflowId,workflowOverrides);
-        console.log("workflowOverrides")
+        console.log(workflowOverrides)
     } else {
       console.log("type is not generate")
       let formattedQuestions = "";
