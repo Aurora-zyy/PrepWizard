@@ -19,10 +19,14 @@ export async function POST(request: Request) {
         The amount of questions required is: ${amount}.
         Please return only the questions, without any additional text.
         The questions are going to be read by a voice assistant so do not use "/" or "*" or any other special characters which might break the voice assistant.
-        Return the questions formatted like this:
-        ["Question 1", "Question 2", "Question 3"]
+
         Do not include any additional explanation or formatting characters.
-        Respond with only the JSON string.
+       
+        IMPORTANT: Return ONLY a valid JSON array of questions. Do not include any markdown formatting, code blocks, or additional text.
+        
+        Format: ["Question 1", "Question 2", "Question 3"]
+        
+        Return only the JSON array, nothing else.
         
         Thank you! <3
     `,
