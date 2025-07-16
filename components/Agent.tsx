@@ -141,6 +141,13 @@ const Agent = ({
 
       const workflowId = process.env.NEXT_PUBLIC_WORKFLOW_ID;
       const assistantId = process.env.NEXT_PUBLIC_ASSISTANT_ID;
+
+      // 拦截所有网络请求
+      const originalFetch = window.fetch;
+      window.fetch = function(...args) {
+      console.log('FETCH REQUEST:', args);
+      return originalFetch.apply(this, args);
+      };
       
       await vapi.start(
         null,null,null,workflowId,workflowOverrides);
