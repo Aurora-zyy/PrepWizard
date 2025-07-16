@@ -131,7 +131,7 @@ const Agent = ({
       console.log("userName value:", userName);
       
       const assistantOverrides = {
-          variableValues: {
+          "variableValues": {
             "username": userName,
             "userid": userId,
         },
