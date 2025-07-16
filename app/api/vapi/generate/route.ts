@@ -5,8 +5,25 @@ import { db } from "@/firebase/admin";
 import { getRandomInterviewCover } from "@/lib/utils";
 
 export async function POST(request: Request) {
+  console.log (" === API route called === ");
+  
   const { type, role, level, techstack, amount, userid } = await request.json();
+  console.log("Parsed data:", { type, role, level, techstack, amount, userid });
 
+  // Test Firebase connection first
+    console.log("Testing Firebase connection...");
+    try {
+      const testDoc = await db.collection("test").doc("connection").get();
+      console.log("Firebase connection successful");
+    } catch (firebaseError) {
+      console.error("Firebase connection failed:", firebaseError);
+      return Response.json({ 
+        success: false, 
+        error: "Firebase connection failed",
+        details: firebaseError.message
+      }, { status: 500 });
+    }
+  
   try {
     console.log("Starting interview generation...", { type, role, level, techstack, amount, userid});
     const { text: questions } = await generateText({
