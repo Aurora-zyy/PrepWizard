@@ -176,6 +176,7 @@ const Agent = ({
   
   const callData = await response.json();
   console.log('Call created:', callData);
+
   
 } else {
   console.log("type is not generate");
@@ -185,6 +186,23 @@ const Agent = ({
       .map((question) => `- ${question}`)
       .join("\n");
   }
+
+  // 连接到创建的 call
+  if (callData.webCallUrl) {
+    // 方法1：如果有 webCallUrl，直接跳转
+    window.open(callData.webCallUrl, '_blank');
+  } else if (callData.id) {
+    // 方法2：使用 VAPI SDK 连接到 call
+    try {
+      await vapi.start(callData.id);
+      console.log('Connected to call via VAPI SDK');
+    } catch (error) {
+      console.log('VAPI SDK connection failed:', error);
+      // 方法3：手动处理 WebSocket 连接
+      console.log('Use webCallUrl:', callData.webCallUrl || 'Not provided');
+    }
+  }
+}
 
       await vapi.start(interviewer, {
         variableValues: {
