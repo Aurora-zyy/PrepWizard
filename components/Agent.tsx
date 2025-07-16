@@ -145,7 +145,7 @@ const Agent = ({
       await vapi.start(
         null,null,null,workflowId,
         {
-          variableValues: {
+          "variableValues": {
             "username": userName,
             "userid": userId,
           },
