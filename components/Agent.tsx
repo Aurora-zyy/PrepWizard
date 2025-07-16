@@ -130,7 +130,7 @@ const Agent = ({
       console.log("userId value:", userId);
       console.log("userName value:", userName);
       
-      const assistantOverrides = {
+      const workflowOverrides = {
           "variableValues": {
             "username": userName,
             "userid": userId,
@@ -143,15 +143,8 @@ const Agent = ({
       const assistantId = process.env.NEXT_PUBLIC_ASSISTANT_ID;
       
       await vapi.start(
-        {"workflowId": workflowId,
-        "workflowOverrides": {
-          "variableValues": {
-            "username": userName,
-            "userid": userId,
-          }
-        }
-        }
-      );
+        null,null,null,workflowId,workflowOverrides);
+        console.log("workflowOverrides")
     } else {
       console.log("type is not generate")
       let formattedQuestions = "";
