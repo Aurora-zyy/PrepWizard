@@ -13,7 +13,7 @@ import {
 
 const page = async () => {
   const user = await getCurrentUser();
-  console.log("Current user:", user);
+  console.log("Current user:", user.id);
   //if just write two getInteriewsByUserId and getLatestInterviews，they will block each other. But actually they are not dependent on each other, can happen at the same type. 
   //Promise.all array is the parallel data fetching. 
   const [userInterviews, allInterview] = await Promise.all([
