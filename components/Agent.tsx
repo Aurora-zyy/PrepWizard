@@ -145,7 +145,7 @@ const Agent = ({
       //   assistantOverrides,
       // }
         //assistantId,null,null,workflowId
-        null, null, null, workflowId
+        null, assistantOverrides, null, workflowId
       );
     } else {
       console.log("type is not generate")
