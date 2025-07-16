@@ -144,7 +144,8 @@ const Agent = ({
       //   workflowId:process.env.NEXT_PUBLIC_VAPI_WORKFLOW_ID!,
       //   assistantOverrides,
       // }
-        assistantId,null,null,workflowId
+        //assistantId,null,null,workflowId
+        null, null, null, workflowId
       );
     } else {
       console.log("type is not generate")
