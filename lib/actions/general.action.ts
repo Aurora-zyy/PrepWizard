@@ -155,3 +155,18 @@ export async function getLatestInterviews(
     return [];
   }
 }
+
+export async function getLatestInterviewsByUserId(
+  userId: string
+  ): Promise<Interview[] | null> {
+  const interviews = await db
+    .collection("interviews")
+    .where("userId", "==", userId)
+    .orderBy("createdAi", "desc")
+    .get();
+
+  return interviews.docs.map((doc) => ({
+    id: doc.id,
+    ...doc.data(),
+  })) as Interview[];
+}
