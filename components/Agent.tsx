@@ -143,7 +143,13 @@ const Agent = ({
       const assistantId = process.env.NEXT_PUBLIC_ASSISTANT_ID;
       
       await vapi.start(
-        null,assistantOverrides,null,workflowId
+        null,null,null,workflowId,
+        {
+          variableValues: {
+            username: userNmae,
+            userid: userId,
+          },
+        }
       );
     } else {
       console.log("type is not generate")
