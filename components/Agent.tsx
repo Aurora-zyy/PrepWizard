@@ -161,7 +161,8 @@ const Agent = ({
     //       .join("\n");
     //   }
       // 替换 vapi.start() 为直接的 REST API 调用
-  const response = await fetch('https://api.vapi.ai/call/web', {
+
+   const response = await fetch('https://api.vapi.ai/call/web', {
     method: 'POST',
     headers: {
       'Authorization': 'Bearer 8e8fb609-d87d-460e-ac69-88a5e8aeb42d',
@@ -175,25 +176,6 @@ const Agent = ({
   
   const callData = await response.json();
   console.log('Call created:', callData);
-  console.log('workflowOverrides sent:', workflowOverrides);
-  
-  // 如果需要连接到创建的call（检查VAPI SDK是否有这个方法）
-  if (callData.id) {
-    try {
-      await vapi.connectToCall(callData.id);
-    } catch (error) {
-      console.log('connectToCall not available, call created successfully');
-    }
-  }
-  
-} else {
-  console.log("type is not generate");
-  let formattedQuestions = "";
-  if (questions) {
-    formattedQuestions = questions
-      .map((question) => `- ${question}`)
-      .join("\n");
-  }
 
       await vapi.start(interviewer, {
         variableValues: {
