@@ -132,8 +132,8 @@ const Agent = ({
       
       const assistantOverrides = {
           variableValues: {
-            username: userName,
-            userid: userId,
+            "username": userName,
+            "userid": userId,
         },
        };
 
@@ -146,8 +146,8 @@ const Agent = ({
         null,null,null,workflowId,
         {
           variableValues: {
-            username: userName,
-            userid: userId,
+            "username": userName,
+            "userid": userId,
           },
         }
       );
