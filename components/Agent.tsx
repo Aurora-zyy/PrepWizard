@@ -146,7 +146,7 @@ const Agent = ({
         null,null,null,workflowId,
         {
           variableValues: {
-            username: userNmae,
+            username: userName,
             userid: userId,
           },
         }
