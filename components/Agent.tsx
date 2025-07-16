@@ -126,7 +126,9 @@ const Agent = ({
     console.log("workflow id = ", process.env.NEXT_PUBLIC_WORKFLOW_ID);
 
     if (type === "generate") {
-      console.log("type is generate")
+      console.log("type is generate");
+      console.log("userId value:", userId);
+      console.log("userName value:", userName);
       
       const assistantOverrides = {
           variableValues: {
@@ -134,6 +136,8 @@ const Agent = ({
             userid: userId,
         },
        };
+
+      console.log("assistantOverrides:", assistantOverrides);
 
       const workflowId = process.env.NEXT_PUBLIC_WORKFLOW_ID;
       const assistantId = process.env.NEXT_PUBLIC_ASSISTANT_ID;
