@@ -137,7 +137,7 @@ const Agent = ({
         },
        };
 
-      console.log("assistantOverrides:", assistantOverrides);
+      // console.log("assistantOverrides:", assistantOverrides);
       // console.log("assistantOverrides:", assistantOverrides);
 
       const workflowId = process.env.NEXT_PUBLIC_WORKFLOW_ID;
