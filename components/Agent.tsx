@@ -106,9 +106,11 @@ const Agent = ({
     };
 
     if (callStatus === CallStatus.FINISHED) {
+      //if type is generate, meaning new interview is being generated. redirect to interview session.
       if (type === "generate") {
         router.push("/");
       } else {
+        //otherwise, it's geting feedback from previously generated interview
         handleGenerateFeedback(messages);
       }
     }
@@ -149,11 +151,13 @@ const Agent = ({
       console.log("type is not generate")
       let formattedQuestions = "";
       if (questions) {
+        //if questions have been generated before --> so when users check previous questions. 
         formattedQuestions = questions
           .map((question) => `- ${question}`)
           .join("\n");
       }
 
+      //since we are not using workflow now, we are specifying the configuration of interviewer. see constants/index.ts
       await vapi.start(interviewer, {
         variableValues: {
           questions: formattedQuestions,
