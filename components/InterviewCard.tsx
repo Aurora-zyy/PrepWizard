@@ -4,7 +4,7 @@ import { cn, getRandomInterviewCover } from '@/lib/utils';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import DisplayTechicons from './DisplayTechicons';
+import DisplayTechIcons from './DisplayTechIcons';
 
 const InterviewCard = ({
   id,
