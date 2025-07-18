@@ -3,6 +3,9 @@
 import { db } from '@/firebase/admin';
 import type { Interview, GetLatestInterviewsParams } from '@/types';
 
+import { db } from "@/firebase/admin";
+import { feedbackSchema } from "@/constants";
+
 export async function createFeedback(params: CreateFeedbackParams) {
   const { interviewId, userId, transcript, feedbackId } = params;
 
