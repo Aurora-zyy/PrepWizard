@@ -74,7 +74,7 @@ const InterviewCard = ({
         </div>
 
         <div className='flex flex-row justify-between'>
-          <DisplayTechicons techStack={techstack} />
+          <TechDisplayIcons techStack={techstack} />
 
           <Button className='btn-primary'>
             <Link
