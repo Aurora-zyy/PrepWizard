@@ -6,6 +6,8 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import TechDisplayIcons from './TechDisplayIcons';
 
+import { getFeedbackByInterviewId } from "@/lib/actions/general.action";
+
 const InterviewCard = async ({
   id,
   userId,
