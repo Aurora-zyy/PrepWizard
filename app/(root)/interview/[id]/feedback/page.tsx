@@ -1,6 +1,16 @@
 import React from 'react'
+import Link from "next/link";
+import Image from "next/image";
+import { redirect } from "next/navigation";
 
-const Page = ({ params }: RouteParams) => {
+import {
+  getFeedbackByInterviewId,
+  getInterviewById,
+} from "@/lib/actions/general.action";
+import { Button } from "@/components/ui/button";
+import { getCurrentUser } from "@/lib/actions/auth.action";
+
+const Feedback = ({ params }: RouteParams) => {
     const { id } = await params;
     const user = await getCurrentUser();
 
@@ -108,4 +118,4 @@ const Page = ({ params }: RouteParams) => {
     );
 };
 
-export default Page
+export default Feedback;
