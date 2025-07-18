@@ -50,11 +50,14 @@ export async function createFeedback(params: CreateFeedbackParams) {
 
     if (feedbackId) {
       feedbackRef = db.collection("feedback").doc(feedbackId);
+      console.log("Updating existing feedback with ID:", feedbackId);
     } else {
       feedbackRef = db.collection("feedback").doc();
+      console.log("Creating new feedback with auto-generated ID:", feedbackRef.id);
     }
 
     await feedbackRef.set(feedback);
+    console.log("Feedback saved successfully with ID:", feedbackRef.id);
 
     return { success: true, feedbackId: feedbackRef.id };
   } catch (error) {
