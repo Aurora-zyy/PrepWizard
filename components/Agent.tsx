@@ -87,23 +87,40 @@ const Agent = ({
       setLastMessage(messages[messages.length - 1].content);
     }
 
-    const handleGenerateFeedback = async (messages: SavedMessage[]) => {
-      console.log("handleGenerateFeedback");
+   const handleGenerateFeedback = async (messages: SavedMessage[]) => {
+  console.log("handleGenerateFeedback called");
 
-      const { success, feedbackId: id } = await createFeedback({
-        interviewId: interviewId!,
-        userId: userId!,
-        transcript: messages,
-        feedbackId,
-      });
+  // 查看传递的参数
+  console.log("interviewId:", interviewId);
+  console.log("userId:", userId);
+  console.log("messages:", messages);
+  console.log("feedbackId:", feedbackId);
 
-      if (success && id) {
-        router.push(`/interview/${interviewId}/feedback`);
-      } else {
-        console.log("Error saving feedback");
-        router.push("/");
-      }
-    };
+  try {
+    const { success, feedbackId: id } = await createFeedback({
+      interviewId: interviewId!,
+      userId: userId!,
+      transcript: messages,
+      feedbackId,
+    });
+
+    // 打印 createFeedback 返回的结果
+    console.log("createFeedback response:", { success, id });
+
+    if (success && id) {
+      console.log("Feedback saved successfully, redirecting to feedback page.");
+      router.push(`/interview/${interviewId}/feedback`);
+    } else {
+      console.log("Error saving feedback, success or id is missing.");
+      router.push("/");
+    }
+  } catch (error) {
+    // 捕获任何潜在的错误并打印
+    console.error("Error during feedback generation:", error);
+    router.push("/");
+  }
+};
+
 
     if (callStatus === CallStatus.FINISHED) {
       //if type is generate, meaning new interview is being generated. redirect to interview session.
