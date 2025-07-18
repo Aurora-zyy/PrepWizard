@@ -1,4 +1,4 @@
-import React from 'react'
+import dayjs from "dayjs";
 import Link from "next/link";
 import Image from "next/image";
 import { redirect } from "next/navigation";
@@ -10,22 +10,20 @@ import {
 import { Button } from "@/components/ui/button";
 import { getCurrentUser } from "@/lib/actions/auth.action";
 
-const Feedback = ({ params }: RouteParams) => {
-    const { id } = await params;
-    const user = await getCurrentUser();
+const Feedback = async ({ params }: RouteParams) => {
+  const { id } = await params;
+  const user = await getCurrentUser();
 
-    const interview = await getInterviewById(id)
-    if(!interview) redirect('/');
+  const interview = await getInterviewById(id);
+  if (!interview) redirect("/");
 
-    const feedback = await getFeedbackByInterviewId({
-        interviewId: id,
-        userId: user?.id!,
-    });
+  const feedback = await getFeedbackByInterviewId({
+    interviewId: id,
+    userId: user?.id!,
+  });
 
-    console.log(feedback);
-    
-    return(
-        <section className="section-feedback">
+  return (
+    <section className="section-feedback">
       <div className="flex flex-row justify-center">
         <h1 className="text-4xl font-semibold">
           Feedback on the Interview -{" "}
@@ -115,7 +113,7 @@ const Feedback = ({ params }: RouteParams) => {
         </Button>
       </div>
     </section>
-    );
+  );
 };
 
 export default Feedback;
