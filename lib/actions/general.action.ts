@@ -14,6 +14,8 @@ export async function createFeedback(params: CreateFeedbackParams) {
       )
       .join("");
 
+    console.log("Formatted transcript:\n", formattedTranscript);
+
     const { object } = await generateObject({
       model: google("gemini-2.0-flash-001", {
         structuredOutputs: false,
@@ -34,6 +36,10 @@ export async function createFeedback(params: CreateFeedbackParams) {
       system:
         "You are a professional interviewer analyzing a mock interview. Your task is to evaluate the candidate based on structured categories",
     });
+    console.log("Generated feedback object:", object);
+    if (!object) {
+     throw new Error("generateObject returned undefined object");
+    }
 
     const feedback = {
       interviewId: interviewId,
@@ -61,8 +67,8 @@ export async function createFeedback(params: CreateFeedbackParams) {
 
     return { success: true, feedbackId: feedbackRef.id };
   } catch (error) {
-    console.error("Error saving feedback:", error);
-    return { success: false };
+    console.error("❌ Caught error in createFeedback:", error?.message || error);
+    return { success: false, error: error?.message || String(error) };
   }
 }
 
