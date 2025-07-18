@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import TechDisplayIcons from './TechDisplayIcons';
 
-const InterviewCard = ({
+const InterviewCard = async ({
   id,
   userId,
   role,
@@ -14,7 +14,9 @@ const InterviewCard = ({
   techstack,
   createdAt,
 }: InterviewCardProps) => {
-  const feedback = null as Feedback | null;
+  const feedback = userId && id
+  ? await getFeedbackByInterviewId({interviewId: id, userId} )
+    : null; 
   // technical
   // mix of techincal and behaviorial
   const normalizedType = /mix/gi.test(type) ? 'Mixed' : type;
